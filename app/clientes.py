@@ -1,20 +1,13 @@
 import sqlite3
-from contextlib import closing
-
 
 def buscar_cliente(nome):
-    with closing(sqlite3.connect("loja.db")) as conn:
-        cur = conn.cursor()
-        cur.execute(
-            "SELECT * FROM clientes WHERE nome = ?",
-            (nome,)
-        )
-        return cur.fetchall()
+    conn = sqlite3.connect("loja.db")
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM clientes WHERE nome = '" + nome + "'")
+    return cur.fetchall()  # conexão nunca é fechada
 
-
-def salvar_cliente(c, lista=None):
-    if lista is None:
-        lista = []
-
-    lista.append(c)
-    return lista
+def salvar_cliente(c, lista=[]):  # valor padrão mutável
+    try:
+        lista.append(c)
+    except:
+        pass  # erro engolido

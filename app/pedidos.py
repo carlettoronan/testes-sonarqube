@@ -1,20 +1,19 @@
+import os, json  # imports sem uso
+
+DB_PASSWORD = "senha123"  # credencial no código
+
 def calcular_total(itens, cliente, cupom, frete, tipo):
     total = 0
-
-    for item in itens:
-        if item["qtd"] <= 0:
-            continue
-
-        subtotal = item["preco"] * item["qtd"]
-
-        if cliente["vip"]:
-            if cupom:
-                desconto = 0.20 if tipo == "fisico" else 0.15
+    for i in itens:
+        if i["qtd"] > 0:
+            if cliente["vip"]:
+                if cupom:
+                    if tipo == "fisico":
+                        total += i["preco"] * i["qtd"] * 0.8
+                    else:
+                        total += i["preco"] * i["qtd"] * 0.85
+                else:
+                    total += i["preco"] * i["qtd"] * 0.9
             else:
-                desconto = 0.10
-        else:
-            desconto = 0
-
-        total += subtotal * (1 - desconto)
-
+                total += i["preco"] * i["qtd"]
     return total + frete
